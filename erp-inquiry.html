@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Xamai - Internal</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"],
+    input[type="datetime-local"], input[type="password"], select, textarea {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 0.5rem;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.9rem;
+      background: #fff;
+      color: #111827;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #111827;
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+    }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: #fff;
+    }
+    .opt:hover { border-color: #9ca3af; }
+    .opt input { accent-color: #111827; width: 1rem; height: 1rem; flex-shrink: 0; }
+    .opt:has(input:checked) { border-color: #111827; background: #f9fafb; font-weight: 500; }
+    .lbl { display: block; font-size: 0.8rem; font-weight: 600; color: #374151; margin-bottom: 0.35rem; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-100 shadow-sm">
+    <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="favicon.png" class="w-9 h-9 rounded-lg" alt="Xamai logo" />
+        <span class="font-bold text-xl text-gray-900">Xamai</span>
+        <span class="ml-2 text-xs font-semibold uppercase tracking-widest bg-gray-100 text-gray-600 px-3 py-1 rounded-full">Internal</span>
+      </div>
+      <button id="lock-btn" class="hidden text-sm font-medium text-gray-500 hover:text-gray-900">Lock</button>
+    </div>
+  </header>
+
+  <!-- PIN gate -->
+  <section id="gate" class="px-6 py-24">
+    <div class="max-w-sm mx-auto bg-white rounded-2xl shadow-sm p-8">
+      <h1 class="text-2xl font-bold text-gray-900 mb-2">Authorised access</h1>
+      <p class="text-sm text-gray-500 mb-6">Enter the access PIN to continue.</p>
+      <form id="pin-form" class="space-y-4">
+        <input type="password" id="pin" autocomplete="off" inputmode="numeric" placeholder="Access PIN" required />
+        <p id="pin-error" class="hidden text-sm text-red-600"></p>
+        <button type="submit" id="pin-btn" class="w-full bg-gray-900 hover:bg-black text-white font-semibold py-3 rounded-lg transition-colors">Unlock</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Inquiry form -->
+  <main id="app" class="hidden px-6 py-12">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">School ERP &amp; Solutions Inquiry</h1>
+        <p class="text-gray-500 mt-2">Fill this in during or after the school visit. Your progress is saved on this device until you submit.</p>
+      </div>
+
+      <form id="inquiry-form" class="space-y-6" novalidate>
+
+        <!-- 0. Visit details -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 md:p-8">
+          <h2 class="text-lg font-bold text-gray-900 mb-5">Visit Details</h2>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="lbl" for="filledBy">Your Name (Sales Rep) *</label>
+              <input type="text" id="filledBy" name="filledBy" required />
+            </div>
+            <div>
+              <label class="lbl" for="leadStatus">Lead Status</label>
+              <select id="leadStatus" name="leadStatus">
+                <option>New</option>
+                <option>Contacted</option>
+                <option>Demo Scheduled</option>
+                <option>Demo Done</option>
+                <option>Proposal Sent</option>
+                <option>Negotiation</option>
+                <option>Won</option>
+                <option>Lost</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1. Institution profile -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 md:p-8">
+          <h2 class="text-lg font-bold text-gray-900 mb-5">1. General Institution Profile</h2>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="md:col-span-2">
+              <label class="lbl" for="schoolName">School Name *</label>
+              <input type="text" id="schoolName" name="schoolName" required />
+            </div>
+            <div>
+              <label class="lbl" for="city">City</label>
+              <input type="text" id="city" name="city" />
+            </div>
+            <div>
+              <label class="lbl" for="state">State</label>
+              <input type="text" id="state" name="state" />
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <span class="lbl">Affiliation / Board</span>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-2">
+              <label class="opt"><input type="checkbox" name="board" value="CBSE" />CBSE</label>
+              <label class="opt"><input type="checkbox" name="board" value="ICSE" />ICSE</label>
+              <label class="opt"><input type="checkbox" name="board" value="Cambridge" />Cambridge</label>
+              <label class="opt"><input type="checkbox" name="board" value="IB" />IB</label>
+              <label class="opt"><input type="checkbox" name="board" value="State Board" />State Board</label>
+            </div>
+            <input type="text" name="boardOther" class="mt-2" placeholder="Other board (optional)" />
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-5">
+            <div>
+              <label class="lbl" for="branches">Branches / Campuses</label>
+              <input type="number" id="branches" name="branches" min="0" inputmode="numeric" />
+            </div>
+            <div>
+              <label class="lbl" for="students">Total Students</label>
+              <input type="number" id="students" name="students" min="0" inputmode="numeric" />
+            </div>
+            <div>
+              <label class="lbl" for="teachingStaff">Teaching Staff</label>
+              <input type="number" id="teachingStaff" name="teachingStaff" min="0" inputmode="numeric" />
+            </div>
+            <div>
+              <label class="lbl" for="nonTeachingStaff">Non-Teaching / Admin Staff</label>
+              <input type="number" id="nonTeachingStaff" name="nonTeachingStaff" min="0" inputmode="numeric" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Contacts -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 md:p-8">
+          <h2 class="text-lg font-bold text-gray-900 mb-5">2. Primary Contact &amp; Decision Makers</h2>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div><label class="lbl" for="ownerName">Management / Owner Name</label><input type="text" id="ownerName" name="ownerName" /></div>
+            <div><label class="lbl" for="ownerContact">Management / Owner Contact</label><input type="tel" id="ownerContact" name="ownerContact" /></div>
+            <div><label class="lbl" for="principalName">Principal Name</label><input type="text" id="principalName" name="principalName" /></div>
+            <div><label class="lbl" for="principalContact">Principal Contact</label><input type="tel" id="principalContact" name="principalContact" /></div>
+            <div><label class="lbl" for="itHeadName">IT / Technical Head Name</label><input type="text" id="itHeadName" name="itHeadName" /></div>
+            <div><label class="lbl" for="itHeadContact">IT / Technical Head Contact</label><input type="tel" id="itHeadContact" name="itHeadContact" /></div>
+            <div><label class="lbl" for="adminHeadName">Admin / Accounts Head Name</label><input type="text" id="adminHeadName" name="adminHeadName" /></div>
+            <div><label class="lbl" for="adminHeadContact">Admin / Accounts Head Contact</label><input type="tel" id="adminHeadContact" name="adminHeadContact" /></div>
+            <div><label class="lbl" for="primaryContact">Primary Point of Contact for ERP Evaluation</label><input type="text" id="primaryContact" name="primaryContact" /></div>
+            <div><label class="lbl" for="proposalEmail">Preferred Email for Proposals</label><input type="email" id="proposalEmail" name="proposalEmail" /></div>
+          </div>
+        </section>
+
+        <!-- 3. Infrastructure & pain points -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 md:p-8">
+          <h2 class="text-lg font-bold text-gray-900 mb-5">3. Current Infrastructure &amp; Pain Points</h2>
+          <div>
+            <label class="lbl" for="currentSystem">Current System Used</label>
+            <input type="text" id="currentSystem" name="currentSystem" placeholder="e.g., Manual / paper-based, Tally + Excel, Existing ERP (name of provider), Cloud-based (name)" />
+          </div>
+
+          <div class="mt-5">
+            <span class="lbl">Reason for Looking to Switch / Buy</span>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-2">
+              <label class="opt"><input type="checkbox" name="reasons" value="Slow performance" />Slow performance</label>
+              <label class="opt"><input type="checkbox" name="reasons" value="Lack of features" />Lack of features</label>
+              <label class="opt"><input type="checkbox" name="reasons" value="Poor support" />Poor support</label>
+              <label class="opt"><input type="checkbox" name="reasons" value="High cost" />High cost</label>
+              <label class="opt"><input type="checkbox" name="reasons" value="Scaling issues" />Scaling issues</label>
+            </div>
+            <input type="text" name="reasonsOther" class="mt-2" placeholder="Other reason (optional)" />
+          </div>
+
+          <div class="mt-5">
+            <span class="lbl">Top 3 Operational Pain Points</span>
+            <div class="space-y-2">
+              <input type="text" name="pain1" placeholder="1." />
+              <input type="text" name="pain2" placeholder="2." />
+              <input type="text" name="pain3" placeholder="3." />
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Feature requirements -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 md:p-8">
+          <h2 class="text-lg font-bold text-gray-900 mb-1">4. Feature Requirements</h2>
+          <p class="text-sm text-gray-500 mb-5">Which modules is the school most interested in? Tick all that apply.</p>
+
+          <span class="lbl">Core ERP Modules</span>
+          <div class="grid md:grid-cols-2 gap-2">
+            <label class="opt"><input type="checkbox" name="modules" value="Student Admission & Enrolment" />Student Admission &amp; Enrolment</label>
+            <label class="opt"><input type="checkbox" name="modules" value="Fee Management & Online Payment Gateway" />Fee Management &amp; Online Payment Gateway</label>
+            <label class="opt"><input type="checkbox" name="modules" value="Attendance Tracking (Staff & Students)" />Attendance Tracking (Staff &amp; Students)</label>
+            <label class="opt"><input type="checkbox" name="modules" value="Report Card & Exam Management" />Report Card &amp; Exam Management</label>
+            <label class="opt"><input type="checkbox" name="modules" value="Timetable Scheduling" />Timetable Scheduling</label>
+          </div>
+
+          <span class="lbl mt-5">Add-on Solutions</span>
+          <div class="grid md:grid-cols-2 gap-2">
+            <label class="opt"><input type="checkbox" name="modules" value="GPS Vehicle / Bus Tracking" />GPS Vehicle / Bus Tracking</label>
+            <label class="opt"><input type="checkbox" name="modules" value="Biometric / RFID Attendance Hardware" />Biometric / RFID Attendance Hardware</label>
+            <label class="opt"><input type="checkbox" name="modules" value="Library Management" />Library Management</label>
+            <label class="opt"><input type="checkbox" name="modules" value="Hostel / Dormitory Management" />Hostel / Dormitory Management</label>
+            <label class="opt"><input type="checkbox" name="modules" value="School Mobile App" />School Mobile App (Parents, Teachers, Admins)</label>
+            <label class="opt"><input type="checkbox" name="modules" value="LMS / E-Learning" />Learning Management System (LMS / E-Learning)</label>
+            <label class="opt"><input type="checkbox" name="modules" value="Bulk SMS / WhatsApp Gateway" />Bulk SMS / WhatsApp Communication Gateway</label>
+          </div>
+          <input type="text" name="modulesOther" class="mt-2" placeholder="Other module / requirement (optional)" />
+        </section>
+
+        <!-- 5. Next steps -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 md:p-8">
+          <h2 class="text-lg font-bold text-gray-900 mb-5">5. Next Steps &amp; Timeline</h2>
+
+          <span class="lbl">Expected Implementation Timeline</span>
+          <div class="grid md:grid-cols-3 gap-2">
+            <label class="opt"><input type="radio" name="timeline" value="Immediate (within 1 month)" />Immediate (within 1 month)</label>
+            <label class="opt"><input type="radio" name="timeline" value="Next Academic Session" />Next Academic Session</label>
+            <label class="opt"><input type="radio" name="timeline" value="Just Exploring" />Just Exploring</label>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4 mt-5">
+            <div>
+              <label class="lbl" for="demoDateTime">Preferred Demo Date &amp; Time</label>
+              <input type="datetime-local" id="demoDateTime" name="demoDateTime" />
+            </div>
+            <div>
+              <span class="lbl">Demo Mode</span>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="opt"><input type="radio" name="demoMode" value="In-Person" />In-Person</label>
+                <label class="opt"><input type="radio" name="demoMode" value="Online" />Online (Zoom / Teams)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <label class="lbl" for="budget">Budgetary Expectation (Per Student / Annual)</label>
+            <input type="text" id="budget" name="budget" placeholder="e.g., ₹800 per student per year, or ₹5 lakh annual" />
+          </div>
+
+          <div class="mt-5">
+            <label class="lbl" for="notes">Additional Notes</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Anything else worth remembering about this school"></textarea>
+          </div>
+        </section>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-12">
+          <button type="submit" id="submit-btn" class="bg-gray-900 hover:bg-black text-white font-semibold px-8 py-3.5 rounded-lg transition-colors disabled:opacity-50">Submit Inquiry</button>
+          <button type="button" id="clear-btn" class="border border-gray-300 text-gray-900 font-semibold px-8 py-3.5 rounded-lg hover:bg-gray-50 transition-colors">Clear Form</button>
+          <p id="form-msg" class="text-sm"></p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Success -->
+  <section id="done" class="hidden px-6 py-24">
+    <div class="max-w-md mx-auto bg-white rounded-2xl shadow-sm p-8 text-center">
+      <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-5">
+        <svg class="w-6 h-6 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h2 class="text-2xl font-bold text-gray-900 mb-2">Inquiry saved</h2>
+      <p class="text-gray-500 mb-1">Reference ID</p>
+      <p id="done-id" class="font-mono font-semibold text-gray-900 mb-8"></p>
+      <button id="another-btn" class="bg-gray-900 hover:bg-black text-white font-semibold px-8 py-3 rounded-lg transition-colors">Fill Another</button>
+    </div>
+  </section>
+
+  <script>
+    // Google Apps Script web app URL (see _internal/SETUP.md)
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxpoRn6ATQYdQxfvlJz56kbDBQIRDpspY_JRYPZQiwc-N-tD3ic3w9dCGMhXoJle7RIaQ/exec';
+    const PIN_KEY = 'erpInquiryPin';
+    const DRAFT_KEY = 'erpInquiryDraft';
+
+    const $ = (id) => document.getElementById(id);
+    const form = $('inquiry-form');
+
+    function show(view) {
+      ['gate', 'app', 'done'].forEach((v) => $(v).classList.toggle('hidden', v !== view));
+      $('lock-btn').classList.toggle('hidden', view === 'gate');
+      window.scrollTo(0, 0);
+    }
+
+    async function callApi(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+      });
+      return res.json();
+    }
+
+    // ---- PIN gate ----
+    $('pin-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = $('pin').value.trim();
+      const err = $('pin-error');
+      err.classList.add('hidden');
+      $('pin-btn').disabled = true;
+      $('pin-btn').textContent = 'Checking...';
+      try {
+        const out = await callApi({ action: 'verify', pin });
+        if (!out.ok) throw new Error(out.error || 'Incorrect PIN.');
+        sessionStorage.setItem(PIN_KEY, pin);
+        $('pin').value = '';
+        restoreDraft();
+        show('app');
+      } catch (ex) {
+        err.textContent = ex.message === 'Failed to fetch' ? 'Could not reach the server. Check your connection.' : ex.message;
+        err.classList.remove('hidden');
+      } finally {
+        $('pin-btn').disabled = false;
+        $('pin-btn').textContent = 'Unlock';
+      }
+    });
+
+    $('lock-btn').addEventListener('click', () => {
+      sessionStorage.removeItem(PIN_KEY);
+      show('gate');
+    });
+
+    // ---- Collect / draft ----
+    function collect() {
+      const fd = new FormData(form);
+      const data = {};
+      for (const el of form.elements) {
+        if (!el.name || el.name in data) continue;
+        data[el.name] = el.type === 'checkbox' ? fd.getAll(el.name) : (fd.get(el.name) || '').toString().trim();
+      }
+      return data;
+    }
+
+    function saveDraft() {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(collect()));
+    }
+
+    function restoreDraft() {
+      let data;
+      try { data = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch { data = null; }
+      if (!data) return;
+      for (const el of form.elements) {
+        if (!el.name || !(el.name in data)) continue;
+        const v = data[el.name];
+        if (el.type === 'checkbox') el.checked = Array.isArray(v) && v.includes(el.value);
+        else if (el.type === 'radio') el.checked = v === el.value;
+        else el.value = v;
+      }
+    }
+
+    form.addEventListener('input', saveDraft);
+    form.addEventListener('change', saveDraft);
+
+    $('clear-btn').addEventListener('click', () => {
+      if (!confirm('Clear everything entered in this form?')) return;
+      form.reset();
+      localStorage.removeItem(DRAFT_KEY);
+    });
+
+    // ---- Submit ----
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = $('form-msg');
+      const data = collect();
+      msg.className = 'text-sm text-red-600';
+
+      if (!data.filledBy || !data.schoolName) {
+        msg.textContent = 'Your name and the school name are required.';
+        (data.filledBy ? $('schoolName') : $('filledBy')).focus();
+        return;
+      }
+      if (data.proposalEmail && !$('proposalEmail').checkValidity()) {
+        msg.textContent = 'The proposal email does not look valid.';
+        $('proposalEmail').focus();
+        return;
+      }
+
+      const btn = $('submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      msg.className = 'text-sm text-gray-500';
+      msg.textContent = '';
+      try {
+        const out = await callApi({ action: 'submit', pin: sessionStorage.getItem(PIN_KEY) || '', data });
+        if (!out.ok) {
+          if (/PIN/i.test(out.error || '')) {
+            sessionStorage.removeItem(PIN_KEY);
+            show('gate');
+          }
+          throw new Error(out.error || 'Submission failed.');
+        }
+        localStorage.removeItem(DRAFT_KEY);
+        const rep = data.filledBy;
+        form.reset();
+        $('filledBy').value = rep;
+        $('done-id').textContent = out.id;
+        show('done');
+      } catch (ex) {
+        msg.className = 'text-sm text-red-600';
+        msg.textContent = (ex.message === 'Failed to fetch' ? 'Could not reach the server.' : ex.message) + ' Your entries are still saved on this device.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Inquiry';
+      }
+    });
+
+    $('another-btn').addEventListener('click', () => {
+      saveDraft();
+      show('app');
+    });
+
+    if (sessionStorage.getItem(PIN_KEY)) {
+      restoreDraft();
+      show('app');
+    }
+  </script>
+</body>
+</html>
