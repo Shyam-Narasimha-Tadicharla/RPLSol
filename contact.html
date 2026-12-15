@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Xamai</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="favicon.png" class="w-9 h-9 rounded-lg" alt="Xamai logo" />
+        <span class="font-bold text-xl text-gray-900">Xamai</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+        <li><a href="index.html" class="hover:text-gray-900 transition-colors">Home</a></li>
+        <li><a href="learn.html" class="hover:text-gray-900 transition-colors">Online Learning</a></li>
+        <li><a href="lms.html" class="hover:text-gray-900 transition-colors">LMS</a></li>
+        <li><a href="exams.html" class="hover:text-gray-900 transition-colors">Online Exams</a></li>
+      </ul>
+      <a href="lms.html" class="hidden md:inline-flex items-center gap-2 bg-gray-900 hover:bg-black text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors">
+        Take a Test
+      </a>
+      <button id="menu-toggle" class="md:hidden text-gray-600 focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden px-6 pb-4 space-y-3 text-sm font-medium text-gray-700">
+      <a href="index.html" class="block hover:text-gray-900">Home</a>
+      <a href="learn.html" class="block hover:text-gray-900">Online Learning</a>
+      <a href="lms.html" class="block hover:text-gray-900">LMS</a>
+      <a href="exams.html" class="block hover:text-gray-900">Online Exams</a>
+    </div>
+  </nav>
+
+  <main class="py-16 px-6">
+    <article class="legal max-w-3xl mx-auto">
+      <h1 class="text-4xl font-extrabold text-gray-900 mb-2">Contact Us</h1>
+      <p class="text-gray-500">Questions about tests, your account, a payment or a refund? We're happy to help.</p>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-10">
+        <div class="bg-gray-50 rounded-2xl p-6">
+          <h3 class="!mt-0">Email</h3>
+          <p class="!mb-0"><a href="mailto:info@rpl-solutions.com">info@rpl-solutions.com</a></p>
+          <p class="text-sm !mb-0">We reply within 1-2 working days.</p>
+        </div>
+        <div class="bg-gray-50 rounded-2xl p-6">
+          <h3 class="!mt-0">Office</h3>
+          <p class="!mb-0">RPL Solutions<br/>8th Floor, Manjeera Majestic Commercial,<br/>Opp. JNTU, Hyderabad, Telangana</p>
+        </div>
+      </div>
+
+      <h2>For payment issues</h2>
+      <p>Please include your registered mobile number and the payment transaction ID, so we can find your payment quickly. See our <a href="refund.html">Refund Policy</a> for details.</p>
+
+      <h2>Business details</h2>
+      <p>Xamai is operated by RPL Solutions, Hyderabad, Telangana, India.</p>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black text-gray-400 py-12 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <img src="favicon.png" class="w-8 h-8 rounded-lg" alt="Xamai logo" />
+          <span class="text-white font-bold text-lg">Xamai</span>
+        </div>
+        <p class="text-sm leading-relaxed">Committed to delivering quality education and digital learning tools to every student.</p>
+        <p class="text-xs text-gray-600 mt-3">Powered by RPL Solutions</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+          <li><a href="learn.html" class="hover:text-white transition-colors">Online Learning</a></li>
+          <li><a href="lms.html" class="hover:text-white transition-colors">LMS / Tests</a></li>
+          <li><a href="exams.html" class="hover:text-white transition-colors">Online Exams</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Contact</h4>
+        <ul class="space-y-2 text-sm">
+          <li>RPL Solutions, 8th Floor,</li>
+          <li>Manjeera Majestic Commercial,</li>
+          <li>Opp. JNTU, Hyderabad.</li>
+          <li>info@rpl-solutions.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto border-t border-gray-700 mt-10 pt-6 text-sm flex flex-col md:flex-row items-center justify-between gap-3">
+      <span>&copy; 2026 Xamai. All rights reserved.</span>
+      <span class="flex flex-wrap justify-center gap-x-5 gap-y-1">
+        <a href="terms.html" class="hover:text-white transition-colors">Terms</a>
+        <a href="privacy.html" class="hover:text-white transition-colors">Privacy</a>
+        <a href="refund.html" class="hover:text-white transition-colors">Refund Policy</a>
+        <a href="contact.html" class="hover:text-white transition-colors">Contact</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menu-toggle').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

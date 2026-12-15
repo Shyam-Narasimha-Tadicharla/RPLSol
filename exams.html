@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Exams - Xamai</title>
+  <meta name="description" content="Real exam-pattern practice tests for POLYCET, APRJC, TSRJC, EAPCET, JEE Mains and JEE Advanced, with instant results and detailed solutions." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="favicon.png" class="w-9 h-9 rounded-lg" alt="Xamai logo" />
+        <span class="font-bold text-xl text-gray-900">Xamai</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+        <li><a href="index.html" class="hover:text-gray-900 transition-colors">Home</a></li>
+        <li><a href="learn.html" class="hover:text-gray-900 transition-colors">Online Learning</a></li>
+        <li><a href="lms.html" class="hover:text-gray-900 transition-colors">LMS</a></li>
+        <li><a href="exams.html" class="nav-active hover:text-gray-900 transition-colors">Online Exams</a></li>
+      </ul>
+      <a href="lms.html" class="hidden md:inline-flex items-center gap-2 bg-gray-900 hover:bg-black text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors">
+        Take a Test
+      </a>
+      <button id="menu-toggle" class="md:hidden text-gray-600 focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden px-6 pb-4 space-y-3 text-sm font-medium text-gray-700">
+      <a href="index.html" class="block hover:text-gray-900">Home</a>
+      <a href="learn.html" class="block hover:text-gray-900">Online Learning</a>
+      <a href="lms.html" class="block hover:text-gray-900">LMS</a>
+      <a href="exams.html" class="block hover:text-gray-900">Online Exams</a>
+    </div>
+  </nav>
+
+  <!-- Step 1: pick state and exam -->
+  <div id="view-pick">
+
+    <!-- Hero -->
+    <section class="bg-white text-gray-900 py-20 px-6">
+      <div class="max-w-4xl mx-auto">
+        <span class="inline-block bg-gray-100 text-gray-600 text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-6">Trusted by aspirants across India.</span>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
+          Practice like it's the real exam.<br/>
+          <span class="text-gray-400">Score like a topper.</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-500 max-w-2xl">
+          Real exam-pattern tests, instant results, detailed solutions, and Rank - everything you need to crack your dream seat in college.
+        </p>
+      </div>
+    </section>
+
+    <!-- State boxes -->
+    <section class="py-16 px-6">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Choose your state</h2>
+        <p class="text-gray-500 mb-8">Then pick the exam you're preparing for.</p>
+
+        <div class="grid md:grid-cols-2 gap-6 items-start">
+          <!-- AP -->
+          <div class="state-box bg-white rounded-2xl shadow-sm overflow-hidden">
+            <button type="button" class="state-toggle w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors" aria-expanded="false" aria-controls="list-ap">
+              <span>
+                <span class="block text-2xl font-extrabold text-gray-900 tracking-wide">AP</span>
+                <span class="block text-sm text-gray-500 mt-1">Andhra Pradesh</span>
+              </span>
+              <svg class="chevron w-6 h-6 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <ul id="list-ap" class="hidden border-t border-gray-100 divide-y divide-gray-100">
+              <li><a href="#ap/polycet" class="exam-link">POLYCET</a></li>
+              <li><a href="#ap/aprjc" class="exam-link">APRJC</a></li>
+              <li><a href="#ap/eapcet" class="exam-link">EAPCET</a></li>
+              <li><a href="#ap/jee-mains" class="exam-link">JEE MAINS</a></li>
+              <li><a href="#ap/jee-advanced" class="exam-link">JEE ADVANCED</a></li>
+            </ul>
+          </div>
+
+          <!-- Telangana -->
+          <div class="state-box bg-white rounded-2xl shadow-sm overflow-hidden">
+            <button type="button" class="state-toggle w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors" aria-expanded="false" aria-controls="list-ts">
+              <span>
+                <span class="block text-2xl font-extrabold text-gray-900 tracking-wide">TELANGANA</span>
+                <span class="block text-sm text-gray-500 mt-1">Telangana State</span>
+              </span>
+              <svg class="chevron w-6 h-6 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <ul id="list-ts" class="hidden border-t border-gray-100 divide-y divide-gray-100">
+              <li><a href="#ts/polycet" class="exam-link">POLYCET</a></li>
+              <li><a href="#ts/tsrjc" class="exam-link">TSRJC</a></li>
+              <li><a href="#ts/eapcet" class="exam-link">EAPCET</a></li>
+              <li><a href="#ts/jee-mains" class="exam-link">JEE MAINS</a></li>
+              <li><a href="#ts/jee-advanced" class="exam-link">JEE ADVANCED</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Step 2: login options -->
+  <section id="view-access" class="hidden py-16 px-6 min-h-[70vh]">
+    <div class="max-w-5xl mx-auto">
+      <a href="#" class="flex w-fit items-center gap-2 text-sm font-medium text-gray-500 hover:text-gray-900 mb-8">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Change exam
+      </a>
+      <span id="access-state" class="inline-block bg-gray-100 text-gray-600 text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4"></span>
+      <h1 id="access-exam" class="text-4xl font-extrabold text-gray-900 mb-2"></h1>
+      <p class="text-gray-500 mb-10">How would you like to continue?</p>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <button type="button" data-flow="guest" class="flow-card text-left bg-white rounded-2xl p-8 shadow-sm card-hover">
+          <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Unregistered User</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Try 3 free mock tests right away. No sign-up needed.</p>
+        </button>
+
+        <button type="button" data-flow="login" class="flow-card text-left bg-white rounded-2xl p-8 shadow-sm card-hover">
+          <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Registered User</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Log in with your mobile number or email to continue your tests.</p>
+        </button>
+
+        <button type="button" data-flow="register" class="flow-card text-left bg-gray-900 text-white rounded-2xl p-8 shadow-sm card-hover">
+          <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Register Now</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">Create a free account and get 5 full-length papers free.</p>
+        </button>
+      </div>
+
+      <p id="flow-notice" class="hidden mt-8 bg-white border border-gray-200 rounded-xl px-6 py-4 text-sm text-gray-600">
+        This is launching soon. We're putting the final touches on it - please check back shortly.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-gray-400 py-12 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <img src="favicon.png" class="w-8 h-8 rounded-lg" alt="Xamai logo" />
+          <span class="text-white font-bold text-lg">Xamai</span>
+        </div>
+        <p class="text-sm leading-relaxed">Committed to delivering quality education and digital learning tools to every student.</p>
+        <p class="text-xs text-gray-600 mt-3">Powered by RPL Solutions</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+          <li><a href="learn.html" class="hover:text-white transition-colors">Online Learning</a></li>
+          <li><a href="lms.html" class="hover:text-white transition-colors">LMS / Tests</a></li>
+          <li><a href="exams.html" class="hover:text-white transition-colors">Online Exams</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Contact</h4>
+        <ul class="space-y-2 text-sm">
+          <li>RPL Solutions, 8th Floor,</li>
+          <li>Manjeera Majestic Commercial,</li>
+          <li>Opp. JNTU, Hyderabad.</li>
+          <li>info@rpl-solutions.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto border-t border-gray-700 mt-10 pt-6 text-sm flex flex-col md:flex-row items-center justify-between gap-3">
+      <span>&copy; 2026 Xamai. All rights reserved.</span>
+      <span class="flex flex-wrap justify-center gap-x-5 gap-y-1">
+        <a href="terms.html" class="hover:text-white transition-colors">Terms</a>
+        <a href="privacy.html" class="hover:text-white transition-colors">Privacy</a>
+        <a href="refund.html" class="hover:text-white transition-colors">Refund Policy</a>
+        <a href="contact.html" class="hover:text-white transition-colors">Contact</a>
+      </span>
+    </div>
+  </footer>
+
+  <style>
+    .exam-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      font-weight: 600;
+      color: #111827;
+      transition: background-color 0.15s ease;
+    }
+    .exam-link:hover { background: #f9fafb; }
+    .exam-link::after { content: '\2192'; color: #9ca3af; }
+    .state-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+  </style>
+
+  <script>
+    document.getElementById('menu-toggle').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    const STATES = { ap: 'AP', ts: 'TELANGANA' };
+    const EXAMS = {
+      ap: { polycet: 'POLYCET', aprjc: 'APRJC', eapcet: 'EAPCET', 'jee-mains': 'JEE MAINS', 'jee-advanced': 'JEE ADVANCED' },
+      ts: { polycet: 'POLYCET', tsrjc: 'TSRJC', eapcet: 'EAPCET', 'jee-mains': 'JEE MAINS', 'jee-advanced': 'JEE ADVANCED' },
+    };
+
+    // Expand / collapse a state box
+    document.querySelectorAll('.state-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open));
+        document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('hidden', !open);
+      });
+    });
+
+    // The URL hash holds the chosen exam (e.g. #ap/eapcet), so Back works naturally.
+    function route() {
+      const [state, exam] = location.hash.slice(1).split('/');
+      const valid = EXAMS[state] && EXAMS[state][exam];
+      document.getElementById('view-pick').classList.toggle('hidden', !!valid);
+      document.getElementById('view-access').classList.toggle('hidden', !valid);
+      document.getElementById('flow-notice').classList.add('hidden');
+      if (valid) {
+        document.getElementById('access-state').textContent = STATES[state];
+        document.getElementById('access-exam').textContent = EXAMS[state][exam];
+        sessionStorage.setItem('xamaiExam', state + '/' + exam);
+        window.scrollTo(0, 0);
+      }
+    }
+    window.addEventListener('hashchange', route);
+    route();
+
+    // Unregistered / Registered / Register Now - wired up in later phases.
+    document.querySelectorAll('.flow-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.getElementById('flow-notice').classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
